@@ -1,0 +1,32 @@
+/* Главное меню и экран концовки */
+#menu { justify-content: flex-end; align-items: center; overflow-y: auto; }
+#menuBg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+#menu > :not(#menuBg) { position: relative; z-index: 1; }
+.lang { position: absolute !important; top: calc(env(safe-area-inset-top) + 10px); right: 12px; display: flex; gap: 6px; }
+.lang .btn { min-height: 38px; min-width: 48px; padding: 4px 10px; font-size: 15px; background: rgba(8, 12, 24, .85); }
+
+.logo { margin-top: auto; padding-top: 56px; text-align: center; font-family: var(--pixel); line-height: .85; text-shadow: 0 4px 0 #000; }
+.logo span { display: block; font-size: clamp(44px, 14vw, 64px); letter-spacing: 6px; }
+.logo b { display: block; font-size: clamp(88px, 30vw, 136px); color: var(--neon); text-shadow: 0 0 24px rgba(95, 242, 224, .65), 0 5px 0 #063b37; animation: neon 5s infinite; }
+@keyframes neon { 0%, 91%, 95%, 100% { opacity: 1; } 93%, 97% { opacity: .45; } }
+#tagline { margin: 12px 20px 0; padding: 6px 10px; background: rgba(7, 11, 22, .82); text-align: center; font-family: var(--pixel); font-size: 15px; text-shadow: 0 2px 4px #000; }
+#menuButtons { width: min(320px, 86%); margin: auto 0 24px; padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+#menuButtons .btn:not(.primary) { background: rgba(19, 28, 49, .93); }
+
+#ending { overflow-y: auto; gap: 14px; padding: 20px; padding-top: calc(env(safe-area-inset-top) + 20px); text-align: center; animation: appear 1.4s ease-in; }
+@keyframes appear { from { opacity: 0; } }
+#ending > * { flex-shrink: 0; }
+.ending-art { width: 100%; max-width: 440px; margin: 0 auto; aspect-ratio: 192 / 112; border: 3px solid var(--steel); }
+#ending h2 { font-family: var(--pixel); font-size: 34px; }
+#ending p { white-space: pre-line; line-height: 1.55; text-align: left; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stats div { border: 1px solid var(--steel); padding: 8px 4px; }
+.stats b { display: block; font-family: var(--pixel); font-size: 22px; color: var(--amber); }
+.stats span { font-size: 12px; color: var(--muted); }
+
+@media (max-height: 620px) {
+  .logo span { font-size: 36px; }
+  .logo b { font-size: 72px; }
+  .logo { padding-top: 48px; }
+  #menuButtons { gap: 6px; margin-bottom: 12px; padding-top: 10px; }
+}

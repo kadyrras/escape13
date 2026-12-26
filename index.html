@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>ESCAPE 13</title>
+  <meta name="description" content="Pixel art escape room / Пиксельный квест-побег: 13 комнат, 5 концовок">
+  <meta name="theme-color" content="#080c18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ESCAPE 13">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <main id="app">
+    <section id="menu" class="screen">
+      <canvas id="menuBg" width="192" height="340" aria-hidden="true"></canvas>
+      <div id="langSwitch" class="lang" role="group" aria-label="Язык / Language"></div>
+      <h1 class="logo"><span>ESCAPE</span><b>13</b></h1>
+      <p id="tagline"></p>
+      <nav id="menuButtons"></nav>
+    </section>
+
+    <section id="game" class="screen" hidden>
+      <header class="hud">
+        <div class="where"><b id="roomNo"></b><span id="roomName"></span></div>
+        <button type="button" id="btnMenu" class="btn small"></button>
+      </header>
+      <div id="stage">
+        <div id="scene">
+          <canvas id="view" width="192" height="256" aria-hidden="true"></canvas>
+          <div id="spots"></div>
+          <div id="fade"></div>
+          <button type="button" id="held" hidden></button>
+        </div>
+      </div>
+      <div id="message" role="status"></div>
+      <nav class="bar">
+        <button type="button" id="btnInv" class="btn"><span id="btnInvLabel"></span><i id="invCount"></i></button>
+        <button type="button" id="btnHint" class="btn"><span id="btnHintLabel"></span></button>
+        <button type="button" id="btnNotes" class="btn"><span id="btnNotesLabel"></span><i id="noteCount"></i></button>
+      </nav>
+    </section>
+
+    <section id="ending" class="screen" hidden></section>
+
+    <div id="sheet" hidden>
+      <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <header><h2 id="sheetTitle"></h2><button type="button" class="x">✕</button></header>
+        <div class="content"></div>
+      </div>
+    </div>
+    <div id="toasts" role="status"></div>
+  </main>
+  <noscript><p style="color:#fff;padding:24px">Включите JavaScript / Please enable JavaScript.</p></noscript>
+
+  <script src="js/settings.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/inventory.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/puzzles.js"></script>
+  <script src="js/rooms.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
